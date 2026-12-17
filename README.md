@@ -10,6 +10,7 @@ This repo is a **deliberately outdated** sample app used by the Night Shift depe
 | uuid    | 8.3.2 |
 | semver  | 7.3.5 |
 | chalk   | 4.1.2 |
+| mime    | 1.6.0 |
 
 ## Usage
 
@@ -28,3 +29,4 @@ npm start   # listens on PORT (default 3000)
 - `GET /days-until?date=2030-01-01` (dayjs)
 - `POST /id` (uuid v4)
 - `GET /satisfies?version=1.2.3&range=^1.0.0` (semver)
+- `GET /mime?file=report.pdf` (mime v1 `lookup`)

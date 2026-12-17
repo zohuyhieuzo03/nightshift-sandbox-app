@@ -64,6 +64,16 @@ test('GET /satisfies checks ranges', async () => {
   assert.equal((await res.json()).satisfies, false);
 });
 
+test('GET /mime looks up content type', async () => {
+  const res = await fetch(`${base}/mime?file=report.pdf`);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { type: 'application/pdf' });
+});
+
+test('GET /mime requires file', async () => {
+  assert.equal((await fetch(`${base}/mime`)).status, 400);
+});
+
 test('GET /satisfies rejects bad input', async () => {
   assert.equal((await fetch(`${base}/satisfies`)).status, 400);
   assert.equal((await fetch(`${base}/satisfies?version=nope&range=%5E1.0.0`)).status, 400);

@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import { v4 as uuidv4 } from 'uuid';
 import semver from 'semver';
 import chalk from 'chalk';
+import mime from 'mime';
 
 export const logger = {
   info: (msg) => console.log(chalk.green('[info]'), msg),
@@ -60,6 +61,14 @@ export function createApp({ log = false } = {}) {
       return res.status(400).json({ error: 'range is not a valid semver range' });
     }
     res.json({ version, range, satisfies: semver.satisfies(version, range) });
+  });
+
+  app.get('/mime', (req, res) => {
+    const { file } = req.query;
+    if (typeof file !== 'string' || file === '') {
+      return res.status(400).json({ error: 'file query parameter is required' });
+    }
+    res.json({ type: mime.lookup(file) });
   });
 
   return app;
