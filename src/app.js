@@ -68,7 +68,7 @@ export function createApp({ log = false } = {}) {
     if (typeof file !== 'string' || file === '') {
       return res.status(400).json({ error: 'file query parameter is required' });
     }
-    res.json({ type: mime.lookup(file) });
+    res.json({ type: mime.getType(file) });
   });
 
   return app;
